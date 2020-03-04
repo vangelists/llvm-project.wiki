@@ -9,7 +9,7 @@ As the implementation matures, steps are gradually being taken to alleviate the 
 However, there is still lots of room for improvement and I will continue to look for new ways to speed up tracing after completing some of the functionality described in [Future Work](#future-work).
 
 
-## Command Reference
+# Command Reference
 
 <details><summary>Recording</summary>
 
@@ -155,12 +155,12 @@ However, there is still lots of room for improvement and I will continue to look
 </details>
 
 
-## How to Use
+# How to Use
 
 Follow the [official instructions](https://lldb.llvm.org/resources/build.html) to build LLDB as usual. No special flags or build steps are required.
 
 
-## Internals
+# Internals
 
 ### Capturing Snapshots
 
@@ -251,7 +251,7 @@ Results of frequent and expensive computations are cached, aiming to improve tra
 For now, this translates to caching whether an address corrseponds to the heap or the stack and whether a symbol belongs to a library installed under `/usr/lib/`.
 
 
-### Code Location
+# Code Location
 
 Currently, most of the implementation is provided by the `ThreadPlanInstructionTracer` class in [ThreadPlanTracer.h](https://github.com/vangelists/llvm-project/blob/public/reverse-debugging/lldb/include/lldb/Target/ThreadPlanTracer.h) and [ThreadPlanTracer.cpp](https://github.com/vangelists/llvm-project/blob/public/reverse-debugging/lldb/source/Target/ThreadPlanTracer.cpp).
 
@@ -260,7 +260,7 @@ The user-facing commands are implemented in [CommandObjectThread.cpp](https://gi
 A number of other files have also been modified, albeit to a lesser extent. You may see all the changes by [comparing the `public/reverse-debugging` branch to `master`](https://github.com/vangelists/llvm-project/compare/master...vangelists:public/reverse-debugging).
 
 
-## Future Work
+# Future Work
 
 In no particular order:
 
@@ -278,6 +278,6 @@ In no particular order:
 - [ ] Add support for more languages, e.g. Swift or Rust.
 
 
-## Contact
+# Contact
 
 Vangelis Tsiatsianas - [contact@vangelists.com](mailto:contact@vangelists.com?subject=[GitHub]%20Live%20Reverse%20Debugging%20for%20LLDB)

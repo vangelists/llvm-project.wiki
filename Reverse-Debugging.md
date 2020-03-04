@@ -211,8 +211,6 @@ When stepping backwards or replaying for one or more instrucitons, the state and
 
     The latter could possibly be resolved by tracking calls to (de)allocation functions in all supported languages or by using a custom allocator, but it was out of the scope of this project and thus a solution was not considered.
 
-    Of course, a partial solution to override this problem using the current implementation could be to set `target.process.thread.tracing-ignore-avoid-settings` and list any known deallocation functions in `target.process.thread.tracing-avoid-symbols-regex`. Using this method, all symbols will be traced (including those defined in system libraries or the `std` C++ namespace) and thus no heap region will, at least in theory, ever become unavailable, enabling infinite undo history. However, this is just an untested hypothesis.
-
 - **Thread State**
 
     Finally, the stop reason and the list of completed thread plans at that point in time are also restored from the snapshot.

@@ -155,6 +155,11 @@ However, there is still lots of room for improvement and I will continue to look
 </details>
 
 
+## How to Use
+
+Follow the [official instructions](https://lldb.llvm.org/resources/build.html) to build LLDB as usual. No special flags or build steps are required.
+
+
 ## Internals
 
 ### Capturing Snapshots

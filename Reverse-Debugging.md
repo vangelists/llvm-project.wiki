@@ -270,7 +270,7 @@ In no particular order:
 
 - [ ] Track modifications made by system calls and other known functions, e.g. `memcpy()`.
 - [ ] Add ability to step back or replay up to the point where a register or variable was last modified.
-- [ ] Handle deallocated and reclaimed heap regions.
+- [ ] Handle relocated heap regions.
 - [ ] Add support for watchpoints.
 - [ ] Create tests.
 - [ ] Minimize memory footprint, i.e. back up only what is necessary.

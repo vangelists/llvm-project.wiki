@@ -209,7 +209,9 @@ When stepping backwards or replaying for one or more instrucitons, the state and
 
     On the other side, if the heap region in question is still mapped and thus writable, but its contents have been invalidated and, optionally, reclaimed (e.g. through a call to `free()` and an optional subsequent call to `malloc()`), then that particular heap region ends up in an undefined state, of which the user remains unaware.
 
-    The latter could possibly be resolved by tracking calls to (de)allocations functions in all supported languages or by using a custom allocator, however it was out of the scope of this project and thus a solution was not considered.
+    The latter could possibly be resolved by tracking calls to (de)allocation functions in all supported languages or by using a custom allocator, however it was out of the scope of this project and thus a solution was not considered.
+
+    Of course, a partial solution to override this problem using the current implementation could be to set `target.process.thread.tracing-ignore-avoid-settings` and list any known deallocation functions in `target.process.thread.tracing-avoid-symbols-regex`. Using this method, all symbols will be traced (including those defined in system libraries or the `std` C++ namespace) and thus no heap region will, at least in theory, become made unavailable, enabling infinite undo history. However, this is an untested hypothesis.
 
 - **Thread State**
 

@@ -220,7 +220,7 @@ When stepping backwards or replaying for one or more instrucitons, the state and
 
 As already discussed, executing the target in single-step mode is extremely slow and imposes a great memory overhead, thus, in order to speed up execution and minimize memory footprint, all symbols that belong either to libraries under `/usr/lib/` or to the `std` C++ namespace are always executed normally and not traced.
 
-Furthermore, the user can define a set of additional functions to ignore via the following settings:
+Furthermore, the user may define a set of additional functions to ignore via the following settings:
 - `target.process.thread.tracing-avoid-symbols-regex`
 - `target.process.thread.tracing-avoid-libraries`
 

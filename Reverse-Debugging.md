@@ -114,24 +114,24 @@ However, there is still lots of room for improvement and I will continue to look
     `thread tracing modification list [-c <count>] [-w <traced-write-timing>] <expr>`
 
   * List both past and future modifications of variable `int global`:
- 
+
     ```
     (lldb) mod list global
 
     Tracepoints where "global" was modified:
-    
+
       321 (0x1000018e0): memory_access`main + 528 at memory_access.cpp:61:9
       ├─ Old value: 0
       └─ New value: 0
-    
+
       322 (0x1000018e5): memory_access`main + 533 at memory_access.cpp:63:12
       ├─ Old value: 0
       └─ New value: 25
-    
+
     * 324 (0x1000018f5): memory_access`main + 549 at memory_access.cpp:64:12
       ├─ Old value: 25
       └─ New value: 25
-    
+
       325 (0x1000018f8): memory_access`main + 552 at memory_access.cpp:64:12
       ├─ Old value: 25
       └─ New value: 126
@@ -143,15 +143,15 @@ However, there is still lots of room for improvement and I will continue to look
     (lldb) mod list $rax -c 3 -w past
 
     Past tracepoints where $rax was modified:
-    
+
       367 (0x1000016cd): memory_access`foo(int) + 29 at memory_access.cpp:14:5
       ├─ Old value: 0xffffffffffffffff
       └─ New value: 0x19
-    
+
       370 (0x1000019a4): memory_access`main + 724 at memory_access.cpp:80:15
       ├─ Old value: 0x19
       └─ New value: 0x19
-    
+
       371 (0x1000019aa): memory_access`main + 730 at memory_access.cpp:80:15
       ├─ Old value: 0x19
       └─ New value: 0x7fff93f84760
@@ -163,11 +163,11 @@ However, there is still lots of room for improvement and I will continue to look
     (lldb) mod list &p.z -c 2 -w future
 
     Future tracepoints where 0x1001c9008 was modified:
-    
+
       302 (0x10000187c): memory_access`main + 428 at memory_access.cpp:59:9
       ├─ Old contents: 00 00 00 00 00 00 00 00
       └─ New contents: 00 00 00 00 00 00 23 40
-    
+
       321 (0x1000018e0): memory_access`main + 528 at memory_access.cpp:61:9
       ├─ Old contents: 00 00 00 00 00 00 23 40
       └─ New contents: 00 00 00 00 00 00 23 40
@@ -262,6 +262,8 @@ A snapshot of the thread's state and environment (registers, variables, heap) is
 
     Additionally, just like with registers and variables, modified heap regions are marked, thus allowing listing of modifications via the `thread tracing modification list` command.
 
+    Last but not least, heap modifications made by known functions whose execution cannot or should not be traced are also being tracked. Currently, these are the memory manipulation functions located in `<cstring>`, namely `memcpy()`, `memmove()` and `memset()`.
+
 - **Thread State**
 
     Besides the stack frames and associated data, information about the thread state is also captured. In particular, the current stop reason, since it is modified when the user steps backwards, replays one or more recorded instructions or a user expression is evaluated and thus needs to be restored when execution continues normally, and the list of completed thread plans, so that they won't be executed again when the thread resumes.
@@ -350,7 +352,7 @@ A number of other files have also been modified, albeit to a lesser extent. You 
 
 In no particular order:
 
-- [ ] Track modifications made by system calls and other known functions, e.g. `memcpy()`.
+- [ ] Track heap modifications made by system calls.
 - [ ] Add ability to jump directly to the previous or next point where a value was modified.
 - [ ] Handle reallocated heap regions.
 - [ ] Add support for watchpoints.

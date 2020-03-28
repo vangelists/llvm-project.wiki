@@ -289,7 +289,7 @@ When stepping backwards or replaying for one or more instrucitons, the state and
 
     Stepping backwards or forward within the recorded execution history means that the state of the heap must also be restored. This is accomplished by undoing or reapplying the modifications made by each store instruction sequentially, up to the point in time where the thread is restored.
 
-    If a heap region has since been unmapped, then the restoration of the old contents fails and the user is warned that all history assosciated with that particular heap region will be discarded, since it is no longer needed.
+    If a heap region has since been unmapped, then the restoration of the old contents fails and the user is warned that all history associated with that particular heap region will be discarded, since it is no longer needed.
 
     On the other side, if the heap region in question is still mapped and thus writable, but its contents have been invalidated or moved, e.g. through a call to `free()` or `realloc()`, respectively, then that particular heap region ends up in an undefined state, of which the user remains unaware.
 
@@ -317,7 +317,7 @@ In order to avoid a symbol, single-stepping and tracing are suspended before the
 
 As for symbols that are ignored, tracing and single-stepping are suspended before a user expression is evaluated and resumed write after the evaluation finishes.
 
-In contrast to the avoided symbols, however, the state of the deepest (zeroth) stack frame, along with its assosciated registers and variables, is also restored after the evaluation finishes, in order to undo any modifications during the evaluation.
+In contrast to the avoided symbols, however, the state of the deepest (zeroth) stack frame, along with its associated registers and variables, is also restored after the evaluation finishes, in order to undo any modifications during the evaluation.
 
 
 ### Respecting Breakpoints

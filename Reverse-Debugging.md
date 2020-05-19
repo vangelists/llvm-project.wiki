@@ -97,7 +97,7 @@ However, there is still lots of room for improvement and I will continue to look
 
 <details><summary>Navigating History</summary>
 
-* Get the ID of the current tracepoint (point in time within recorded history):
+* Get the description of the current tracepoint (point in time within recorded history):
 
     `thread tracing current-tracepoint`
 

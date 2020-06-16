@@ -235,7 +235,7 @@ However, there is still lots of room for improvement and I will continue to look
 
 # How to Use
 
-Follow the [official instructions](https://lldb.llvm.org/resources/build.html) to build LLDB as usual, although make sure to use C++17 instead of C++14. No other special flags or build steps are required.
+Follow the [official instructions](https://lldb.llvm.org/resources/build.html) to build LLDB as usual, although make sure to configure and build the project using C++17 instead of C++14. No other special flags or build steps are required.
 
 
 # Internals
